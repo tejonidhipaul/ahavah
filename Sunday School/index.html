@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>St. John's Church Sunday School</title>
+    <style>
+:root {
+  --bg: #f8f4ff;
+  --surface: #ffffff;
+  --surface-soft: #f4edff;
+  --text: #31266c;
+  --text-muted: #5f528a;
+  --accent: #7d5bff;
+  --accent-2: #ff8fb3;
+  --shadow: 0 18px 45px rgba(78, 68, 157, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(180deg, #f9f5ff 0%, #e8f2ff 100%);
+  color: var(--text);
+}
+
+body {
+  padding: 24px;
+}
+
+.page-shell {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 28px;
+  background: radial-gradient(circle at top left, #ffdfd7 0%, #fff3e7 35%, #f4edff 100%);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.hero-logo {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff9cab, #ffb85c);
+  font-size: 2rem;
+  box-shadow: inset 0 10px 24px rgba(255, 255, 255, 0.35);
+}
+
+.hero-card h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.04em;
+}
+
+.hero-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+main {
+  display: grid;
+  gap: 22px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.section-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.button-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.song-button {
+  border: none;
+  border-radius: 20px;
+  padding: 18px 16px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+  text-align: left;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.song-button:hover,
+.song-button:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+.song-button.active {
+  box-shadow: 0 18px 30px rgba(125, 91, 255, 0.22);
+}
+
+.song-button span {
+  opacity: 0.9;
+}
+
+.song-button:nth-child(1) {
+  background: linear-gradient(135deg, #7d5bff 0%, #5afdf0 100%);
+}
+
+.song-button:nth-child(2) {
+  background: linear-gradient(135deg, #ff8fb3 0%, #ffd46d 100%);
+}
+
+.song-button:nth-child(3) {
+  background: linear-gradient(135deg, #65d6ff 0%, #7f9bff 100%);
+}
+
+.song-button:nth-child(4) {
+  background: linear-gradient(135deg, #6cd97e 0%, #39b9ff 100%);
+}
+
+.song-button:nth-child(5) {
+  background: linear-gradient(135deg, #1d7a82 0%, #3fb099 100%);
+}
+
+.lyrics-panel {
+  overflow: hidden;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+
+.label-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  background: rgba(125, 91, 255, 0.08);
+  color: #5f3fd1;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#songTitle {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.song-icon {
+  font-size: 2.4rem;
+}
+
+.lyrics-text {
+  min-height: 300px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  white-space: normal;
+  font-size: 1.05rem;
+  padding-right: 4px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.lyrics-text p {
+  margin: 0 0 1rem;
+}
+
+.lyrics-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden {
+  display: none;
+}
+
+.back-button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 12px;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  text-decoration: underline;
+}
+
+.hint-box {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #f6f0ff;
+  border-radius: 20px;
+  color: #6e5a9d;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px;
+  }
+
+  .hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .song-button {
+    min-height: 84px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div>
+          <h1>St. John's Church Sunday School</h1>
+          <p>Praise and Worship</p>
+        </div>
+      </header>
+
+      <main>
+        <section id="homePage">
+          <section class="song-menu card">
+            <div class="section-label">Choose a song</div>
+            <div id="songButtons" class="button-grid"></div>
+          </section>
+          <section class="card">
+            <p style="margin: 0; font-size: 1rem; line-height: 1.6; color: var(--text-muted);">
+              I will sing with music in my heart to the Lord and make melody to the Lord; I will enter His courts with praise and thanksgiving. I will enter with sacrifices with shouts of joy.
+            </p>
+          </section>
+        </section>
+
+        <section id="lyricsPage" class="hidden">
+          <section class="lyrics-panel card">
+            <div class="panel-top">
+              <button id="backButton" class="back-button" type="button">← Back</button>
+              <div>
+                <span class="label-pill">Song lyrics</span>
+                <h2 id="songTitle">Thy Word</h2>
+              </div>
+              <div class="song-icon">✨</div>
+            </div>
+            <div id="lyricsText" class="lyrics-text"></div>
+            <div class="hint-box">
+              Use the back button to choose another song.
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+const songs = [
+  {
+    title: 'Thy Word',
+    lyrics: `Thy word is a lamp unto my feet
+And a light unto my path.
+Thy word is a lamp unto my feet
+And a light unto my path.
+
+When I feel afraid, think I've lost my way,
+Still You're there right beside me.
+And nothing will I fear as long as You are near;
+Please be near me to the end.
+
+I will not forget Your love for me, and yet
+My heart forever is wandering.
+Jesus, be my guide and hold me to Your side,
+And I will love You to the end.`,
+  },
+  {
+    title: 'We Want to See Jesus Lifted High',
+    lyrics: `We want to see Jesus lifted high
+A banner that flies across this land
+That all men might see the truth and know
+He is the way to heaven
+
+We want to see Jesus lifted high
+A banner that flies across this land
+That all men might see the truth and know
+He is the way to heaven
+
+We want to see, we want to see
+We want to see Jesus lifted high
+We want to see, we want to see
+We want to see Jesus lifted high
+
+Step by step we're moving forward
+Little by little we're taking ground
+Every prayer a powerful weapon
+Strongholds come tumbling down
+And down and down and down`,
+  },
+  {
+    title: 'Medley',
+    lyrics: `I've been redeemed (I've been redeemed)
+By the blood of the Lamb. (by the blood of the Lamb.)
+I've been redeemed (I've been redeemed)
+By the blood of the Lamb,
+I've been redeemed by the blood of the Lamb,
+saved and sanctified I am.
+All my sins are washed away, I've been redeemed.
+
+Unto Thee, O Lord, do I lift up my soul,
+Unto Thee, O Lord, do I lift up my soul.
+Oh my God, I trust in Thee,
+Let me not be ashamed,
+Let not mine enemies triumph over me.
+
+He is my Everything
+He is my ALL
+He is my Everything
+Both great and small
+He gave his life for me
+Made everything new
+He is my everything
+
+Now how about you
+Like honey in the Rock
+Sweet honey in the Rock
+For he tastes like honey in the rock
+Oh taste and see that the Lord is Good
+For he tastes like honey in the rock`,
+  },
+  {
+    title: 'Blessed Assurance',
+    lyrics: `Blessed assurance, Jesus is mine;
+Oh, what a foretaste of glory divine!
+Heir of salvation, purchase of God,
+Born of His Spirit, washed in His blood.
+
+<i>This is my story, this is my song,</i>
+<i>Praising my Savior all the day long.</i>
+<i>This is my story, this is my song,</i>
+<i>Praising my Savior all the day long.</i>
+
+Perfect submission, perfect delight,
+Visions of rapture now burst on my sight;
+Angels descending, bring from above
+Echoes of mercy, whispers of love.
+
+Perfect submission, all is at rest,
+I in my Savior am happy and blest;
+Watching and waiting, looking above,
+Filled with His goodness, lost in His love.`,
+  },
+  {
+    title: 'What A Friend We Have in Jesus',
+    lyrics: `What a Friend we have in Jesus,
+All our sins and griefs to bear!
+What a privilege to carry
+Everything to God in prayer!
+O what peace we often forfeit,
+O what needless pain we bear,
+All because we do not carry
+Everything to God in prayer!
+
+Have we trials and temptations?
+Is there trouble anywhere?
+We should never be discouraged,
+Take it to the Lord in prayer.
+Can we find a friend so faithful
+Who will all our sorrows share?
+Jesus knows our every weakness,
+Take it to the Lord in prayer.
+
+Are we weak and heavy-laden,
+Cumbered with a load of care?
+Precious Savior, still our refuge—
+Take it to the Lord in prayer;
+Do thy friends despise, forsake thee?
+Take it to the Lord in prayer;
+In His arms He’ll take and shield thee,
+Thou wilt find a solace there.`
+  }
+];
+
+const songButtonsEl = document.getElementById('songButtons');
+const songTitleEl = document.getElementById('songTitle');
+const lyricsTextEl = document.getElementById('lyricsText');
+const homePageEl = document.getElementById('homePage');
+const lyricsPageEl = document.getElementById('lyricsPage');
+const backButtonEl = document.getElementById('backButton');
+
+function showPage(page) {
+  homePageEl.classList.toggle('hidden', page !== 'home');
+  lyricsPageEl.classList.toggle('hidden', page !== 'lyrics');
+}
+
+function renderButtons() {
+  songs.forEach((song, index) => {
+    const button = document.createElement('button');
+    button.className = 'song-button';
+    button.type = 'button';
+    button.innerHTML = `<strong>${song.title}</strong>`;
+    button.addEventListener('click', () => selectSong(index));
+
+    if (index === 0) {
+      button.classList.add('active');
+    }
+
+    songButtonsEl.appendChild(button);
+  });
+}
+
+function formatLyrics(lyrics) {
+  return lyrics
+    .split('\n\n')
+    .map(stanza => `<p>${stanza.replace(/\n/g, '<br>')}</p>`)
+    .join('');
+}
+
+function selectSong(index) {
+  const activeButton = songButtonsEl.querySelector('.active');
+  if (activeButton) {
+    activeButton.classList.remove('active');
+  }
+
+  const button = songButtonsEl.children[index];
+  button.classList.add('active');
+
+  songTitleEl.textContent = songs[index].title;
+  lyricsTextEl.classList.remove('visible');
+
+  showPage('lyrics');
+
+  setTimeout(() => {
+    lyricsTextEl.innerHTML = formatLyrics(songs[index].lyrics);
+    lyricsTextEl.classList.add('visible');
+  }, 120);
+}
+
+function init() {
+  renderButtons();
+  showPage('home');
+  backButtonEl.addEventListener('click', () => showPage('home'));
+}
+
+init();
+    </script>
+  </body>
+</html>
